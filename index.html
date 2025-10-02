@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Felicidades Quinto Bachillerato</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Lienzo para confetti -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <h1 class="titulo-animado">🎓 ¡Felicidades, Quinto Bachillerato! 🎓</h1>
+    <p class="subtitle">“Hoy culminan una etapa, mañana inician un nuevo camino lleno de éxitos.”</p>
+  </header>
+
+  <main class="container" role="main">
+    <section class="card" aria-labelledby="card-title">
+      <h2 id="card-title">¡Estamos orgullosos de ustedes!</h2>
+      <p>
+        Cada esfuerzo, cada desvelo y cada reto superado los ha traído hasta aquí.
+        Este no es el final, es el inicio de una nueva aventura. Lleven siempre
+        consigo la pasión por aprender y las ganas de crecer.
+      </p>
+
+      <p class="frase">🌟 ¡Les deseamos lo mejor en este nuevo capítulo de sus vidas! 🌟</p>
+
+      <!-- 🔹 Saludo del docente -->
+      <div class="docente-impacto">Con afecto y esperanza en su futuro: 👨‍🏫  <span>Docente: Angel Chub Cuc</span></div>
+
+      <div class="actions">
+        <button id="btn-mensaje" class="btn" aria-controls="mensaje-extra" aria-expanded="false">
+          Haz clic para un mensaje especial 💌
+        </button>
+
+        <button id="btn-confetti" class="btn outline" title="Lanzar confetti">
+          🎉 Lanzar confetti
+        </button>
+      </div>
+
+      <p id="mensaje-extra" class="extra" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small>Promoción 2025 - Quinto Bachillerato · Les deseamos éxito y muchas bendiciones ✨</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

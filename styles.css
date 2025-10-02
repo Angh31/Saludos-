@@ -1,0 +1,139 @@
+:root {
+  --accent: #facc15;
+  --text-dark: #0f172a;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(-45deg, #1e40af, #22c55e, #3b82f6, #16a34a);
+  background-size: 400% 400%;
+  animation: gradientBG 10s ease infinite;
+  color: white;
+  text-align: center;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* Canvas confetti */
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Header */
+.site-header {
+  padding: 48px 20px 24px;
+}
+.titulo-animado {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  text-shadow: 0 6px 18px rgba(0,0,0,0.3);
+  animation: float 4s ease-in-out infinite;
+}
+.subtitle {
+  margin-top: 10px;
+  font-size: 1.2rem;
+  font-style: italic;
+  opacity: 0.9;
+}
+
+/* Main */
+.container { max-width: 900px; margin: 30px auto; padding: 0 20px 40px; }
+.card {
+  background: rgba(255,255,255,0.1);
+  border-radius: 18px;
+  padding: 28px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+}
+.frase { margin-top: 18px; font-weight: 700; }
+
+/* 🔹 Docente Impacto */
+.docente-impacto {
+  margin-top: 22px;
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+.docente-impacto span {
+  background: linear-gradient(90deg, #1e3a8a, #22c55e);
+  background-size: 200% auto;
+
+  /* Compatibilidad */
+  -webkit-background-clip: text; /* Chrome, Safari */
+  background-clip: text;         /* Estándar */
+  -webkit-text-fill-color: transparent;
+  color: transparent;            /* Fallback */
+
+  animation: shine 3s linear infinite;
+}
+
+@keyframes shine {
+  to { background-position: 200% center; }
+}
+
+/* Buttons */
+.actions {
+  margin-top: 20px;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.btn {
+  border: none;
+  background: var(--accent);
+  color: var(--text-dark);
+  padding: 10px 18px;
+  font-weight: 700;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: pulse 2.5s infinite;
+}
+.btn:hover { transform: scale(1.08); }
+.btn.outline {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.5);
+  animation: none;
+}
+
+/* Extra mensaje */
+.extra {
+  margin-top: 18px;
+  font-size: 1.05rem;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .45s ease, transform .45s ease;
+}
+.extra.show { opacity: 1; transform: translateY(0); }
+
+/* Footer */
+.site-footer {
+  margin-top: 5px;  /* antes 28px */
+  padding: 5px;     /* opcional: menos relleno */
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+
+/* 🔹 Animaciones */
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 rgba(255,255,255,0); }
+  50% { transform: scale(1.05); box-shadow: 0 0 20px rgba(255,255,255,0.5); }
+}
